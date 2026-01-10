@@ -159,6 +159,12 @@ pub fn main() !void {
     openAnyNewKeyboardFds();
     std.time.sleep(6000000); // 6ms
 
+    // This creates the file /tmp/gpio_motor_last_active_mtime which allows the display service to faithfully report
+    // auto-move off on an initial start-up
+    create_motor_active_file();
+    std.time.sleep(2000000); // 2ms
+    delete_motor_active_file();
+
     var evt_loop_i: u32 = 0;
     var num_ticks_with_motor_stop_requested: u32 = 0;
     while (!exit_requested) {
