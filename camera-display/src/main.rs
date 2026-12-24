@@ -115,6 +115,12 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
   let img_bpp = (fmt.size / (fmt.height * fmt.width)) as usize;
   println!("Camera img_bpp = {:?}", img_bpp);
 
+  let mut save_debug_png = false;
+  if let Ok(file_exists) = std::fs::exists("/tmp/save-debug-png") {
+    save_debug_png = file_exists;
+  }
+  println!("save_debug_png = {:?} (create /tmp/save-debug-png to enable, remove to disable)", save_debug_png);
+
   // Now we'd like to capture some frames!
   // First, we need to create a stream to read buffers from. We choose a
   // mapped buffer stream, which uses mmap to directly access the device
@@ -765,12 +771,25 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
         }
       }
 
+      if save_debug_png && loop_i % 10 == 1 {
+        if let Err(e) = save_png(embed_fb_data, fb_w as u32, fb_h as u32, "/tmp/camera-display-debug.png") {
+          eprintln!("{:?}", e);
+        }
+      }
+
 
       // Give system 2ms of delay after each frame
       std::thread::sleep(std::time::Duration::from_millis(2));
 
   }
 
+  Ok(())
+}
+
+fn save_png(rgb_data: &[u8], width: u32, height: u32, output_file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
+  let rgb_data = rgb_data.to_vec();
+  let img: image::ImageBuffer<image::Rgb<u8>, Vec<u8>> = image::ImageBuffer::from_raw(width, height, rgb_data).ok_or("Invalid RGB buffer dimensions or length")?;
+  img.save(output_file_path)?;
   Ok(())
 }
 
