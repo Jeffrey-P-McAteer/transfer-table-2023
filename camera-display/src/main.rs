@@ -297,10 +297,11 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
       //const layout_rail_y: usize = 368;
 
       const table_rail_y: usize = 315;
-      const layout_rail_y: usize = 371; // 2026-12-24: Moved from 368 to 371 after observing left-most rail was angled off
+      const layout_rail_y: usize = 374; // 2026-12-24: Moved from 368 to 374 after observing left-most rail was angled off
 
       //const rail_pair_width_px: usize = 96; // measured center-to-center
-      const rail_pair_width_px: usize = 105; // measured using debug txt
+      //const rail_pair_width_px: usize = 105; // measured using debug txt
+      const rail_pair_width_px: usize = 111; // Updated using new 2026-12-24 observations (manual measurement right-side-of-rail to right-side-of-rail)
 
 
       const rail_max_err: usize = 1; // Allow one rail center to be eg x1=50 and x2=51 without moving table, but x=52 will cause movement!
