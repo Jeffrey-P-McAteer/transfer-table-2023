@@ -239,12 +239,12 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
         rolling_fps_val = last_n_frame_times.len() as f32 / frames_total_ms; // frames-per-millisecond
         rolling_fps_val *= 1000.0; // frames-per-second
 
-        if loop_i % 25 == 0 {
+        if loop_i % 50 == 0 {
           println!("rolling_fps_val = {:?}", rolling_fps_val);
         }
       }
 
-      if loop_i % 25 == 0 {
+      if loop_i % 50 == 0 {
         println!(
             "Buffer size: {}, seq: {}, timestamp: {}",
             frame_mjpg_buf.len(),
@@ -297,7 +297,7 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
       //const layout_rail_y: usize = 368;
 
       const table_rail_y: usize = 315;
-      const layout_rail_y: usize = 368;
+      const layout_rail_y: usize = 371; // 2026-12-24: Moved from 368 to 371 after observing left-most rail was angled off
 
       //const rail_pair_width_px: usize = 96; // measured center-to-center
       const rail_pair_width_px: usize = 105; // measured using debug txt
@@ -458,7 +458,7 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
       let mut table_control_code_to_write: Option<usize> = None;
 
       if let Some(table_rail_x) = table_rail_x {
-        // Write debug BLACK pixels
+        // Write debug RED pixels
         embed_fb.set_pixel(
           embedded_graphics::geometry::Point { x: table_rail_x as i32, y: (table_rail_y+2) as i32 }, embedded_graphics::pixelcolor::Bgr888::RED
         );
@@ -473,7 +473,7 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
         );
       }
       if let Some(layout_rail_x) = layout_rail_x {
-        // Write debug BLACK pixels
+        // Write debug RED pixels
         embed_fb.set_pixel(
           embedded_graphics::geometry::Point { x: layout_rail_x as i32, y: (layout_rail_y+2) as i32 }, embedded_graphics::pixelcolor::Bgr888::RED
         );
