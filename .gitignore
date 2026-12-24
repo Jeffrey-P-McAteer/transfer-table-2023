@@ -23,6 +23,8 @@ target
 target/*
 .zig-cache
 .zig-cache/*
+secrets
+secrets/*
 
 
 

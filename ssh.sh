@@ -7,9 +7,17 @@ if [[ -z "$pi_ip" ]] ; then
 fi
 
 if ! [ -z "$@" ] ; then
-  exec ssh user@$pi_ip "$@"
+  if [ -e secrets/pi_user_id ] ; then
+    exec ssh -i secrets/pi_user_id user@$pi_ip "$@"
+  else
+    exec ssh user@$pi_ip "$@"
+  fi
 else
-  exec ssh -t user@$pi_ip "cd /home/user/transfer-table-2023 ; bash --login"
+  if [ -e secrets/pi_user_id ] ; then
+    exec ssh -i secrets/pi_user_id -t user@$pi_ip "cd /home/user/transfer-table-2023 ; bash --login"
+  else
+    exec ssh -t user@$pi_ip "cd /home/user/transfer-table-2023 ; bash --login"
+  fi
 fi
 
 
