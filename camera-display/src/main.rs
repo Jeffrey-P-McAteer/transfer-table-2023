@@ -787,9 +787,17 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn save_png(rgb_data: &[u8], width: u32, height: u32, output_file_path: &str) -> Result<(), Box<dyn std::error::Error>> {
+  use image::ImageEncoder;
   let rgb_data = rgb_data.to_vec();
-  let img: image::ImageBuffer<image::Rgb<u8>, Vec<u8>> = image::ImageBuffer::from_raw(width, height, rgb_data).ok_or("Invalid RGB buffer dimensions or length")?;
-  img.save(output_file_path)?;
+  let file = std::fs::File::create(output_file_path)?;
+  let writer = std::io::BufWriter::new(file);
+  let encoder = image::png::PngEncoder::new(writer);
+  encoder.encode(
+      &rgb_data,
+      width,
+      height,
+      image::ColorType::Rgb8,
+  )?;
   Ok(())
 }
 
