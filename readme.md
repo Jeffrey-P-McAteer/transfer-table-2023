@@ -116,6 +116,11 @@ sudo rsync --exclude='/dev/*' \
     --exclude='target/*' \
     --rsync-path="sudo rsync" --size-only -azPv user@192.168.0.2:/ /j/proj/table-sd-card-backup
 
+# Debug
+
+./ssh.sh # touch /tmp/save-debug-png
+# Restart camera-display.service
+scp user@transfer.local:/tmp/camera-display-debug.png /tmp/ && si /tmp/camera-display-debug.png
 
 ```
 
