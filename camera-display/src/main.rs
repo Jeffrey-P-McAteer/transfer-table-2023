@@ -408,7 +408,7 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
         }*/
 
         if table_rail_x.is_none() && table_maybe_rails[x] && table_maybe_rails[x+1] && table_maybe_rails[x+rail_pair_width_px] {
-          // Found it! Seek forwards until !table_maybe_rails[x+n] and record the CENTER of left-most rail.
+          // Found it! Seek forwards until !table_maybe_rails[x+n] and record the INTERIOR of left-most table-side rail.
           let mut x_end = x;
           for n in x..cam_fmt_w {
             if !table_maybe_rails[n] {
@@ -419,7 +419,7 @@ fn do_camera_loop() -> Result<(), Box<dyn std::error::Error>> {
           table_rail_x = Some( x_end as u32 ); // going left-to-right, x_end is the interior edge of the left-most rail.
         }
         if layout_rail_x.is_none() && layout_maybe_rails[x] && layout_maybe_rails[x+1] && layout_maybe_rails[x+rail_pair_width_px] {
-          // Found it! Seek forwards until !layout_maybe_rails[x+n] and record the CENTER of left-most rail.
+          // Found it! Seek forwards until !layout_maybe_rails[x+n] and record the INTERIOR of left-most layout-side rail.
           let mut x_end = x;
           for n in x..cam_fmt_w {
             if !layout_maybe_rails[n] {
